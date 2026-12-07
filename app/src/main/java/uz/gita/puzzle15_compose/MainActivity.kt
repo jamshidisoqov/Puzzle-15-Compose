@@ -1,74 +1,62 @@
 package uz.gita.puzzle15_compose
 
-import android.annotation.SuppressLint
+import android.app.Application
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
-import androidx.compose.animation.ExperimentalAnimationApi
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.lifecycle.lifecycleScope
-import cafe.adriel.voyager.core.lifecycle.LifecycleEffect
-import cafe.adriel.voyager.navigator.Navigator
-import cafe.adriel.voyager.transitions.SlideTransition
-import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.onEach
-import uz.gita.puzzle15_compose.navigation.NavigationHandler
-import uz.gita.puzzle15_compose.presentation.main.MainScreen
-import uz.gita.puzzle15_compose.ui.theme.Puzzle15ComposeTheme
-import javax.inject.Inject
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import uz.gita.puzzle15_compose.ads.Ads
+import uz.gita.puzzle15_compose.ui.Art
+import uz.gita.puzzle15_compose.ui.GameScreen
+import uz.gita.puzzle15_compose.ui.GameViewModel
+import uz.gita.puzzle15_compose.ui.HomeScreen
+import uz.gita.puzzle15_compose.ui.SlideTheme
+import uz.gita.puzzle15_compose.ui.kit.LocalClickSound
+import uz.gita.puzzle15_compose.ui.kit.LocalHaptics
 
-@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
-
-    @Inject
-    lateinit var navigationHandler: NavigationHandler
-
-    @SuppressLint("CoroutineCreationDuringComposition", "FlowOperatorInvokedInComposition")
-    @OptIn(ExperimentalAnimationApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
+        installSplashScreen()
+        enableEdgeToEdge(SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT))
         super.onCreate(savedInstanceState)
+        Ads.start(this)
         setContent {
-            Puzzle15ComposeTheme {
-                Navigator(screen = MainScreen(),
-                    onBackPressed = {_ ->
-                        true
+            val st by app.stats.collectAsState()
+            SlideTheme {
+                CompositionLocalProvider(LocalHaptics provides st.haptics, LocalClickSound provides { app.sounds.play(Sfx.Slide, 0.3f) }) {
+                    val nav = rememberNavController()
+                    NavHost(nav, "home", enterTransition = { fadeIn() }, exitTransition = { fadeOut() }) {
+                        composable("home") {
+                            HomeScreen(onPlay = { n, a -> nav.navigate("play/$n/${a.name}/false") }, onDaily = { a -> nav.navigate("play/4/${a.name}/true") })
+                        }
+                        composable(
+                            "play/{n}/{art}/{daily}",
+                            listOf(navArgument("n") { type = NavType.IntType }, navArgument("daily") { type = NavType.BoolType }),
+                        ) { e ->
+                            val n = e.arguments!!.getInt("n")
+                            val art = Art.valueOf(e.arguments!!.getString("art")!!)
+                            val daily = e.arguments!!.getBoolean("daily")
+                            val application = LocalContext.current.applicationContext as Application
+                            val vm: GameViewModel = viewModel(key = "$n-$art-$daily") { GameViewModel(application, n, daily, art) }
+                            GameScreen(vm, onHome = { nav.popBackStack() })
+                        }
                     }
-                ) { navigator ->
-                    navigationHandler.navStack
-                        .onEach {
-                            it.invoke(navigator)
-                        }.launchIn(lifecycleScope)
-                    SlideTransition(navigator)
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String) {
-    Column(modifier = Modifier.fillMaxSize()) {
-        Image(
-            painter = painterResource(id = R.drawable.bg),
-            contentDescription = "",
-            modifier = Modifier.fillMaxSize(),
-            contentScale = ContentScale.FillBounds
-        )
-    }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun DefaultPreview() {
-    Puzzle15ComposeTheme {
-        Greeting("Android")
     }
 }

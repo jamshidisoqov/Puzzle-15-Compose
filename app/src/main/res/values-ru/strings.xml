@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Slide</string>
+    <string name="tagline">Классические пятнашки в новом стиле</string>
+    <string name="daily">Задача дня</string>
+    <string name="daily_sub">Сегодняшняя 4×4</string>
+    <string name="daily_done">Сегодня решено ✓</string>
+    <string name="streak_n">%1$d дн. подряд</string>
+    <string name="board_size">Размер поля</string>
+    <string name="style">Стиль</string>
+    <string name="solved_total">Решено</string>
+    <string name="best_moves">Меньше всего ходов</string>
+    <string name="play">Играть</string>
+    <string name="moves_n">%1$d ходов</string>
+    <string name="shuffle">Перемешать</string>
+    <string name="peek">Подсмотреть</string>
+    <string name="solved">Решено!</string>
+    <string name="result_line">%1$s · %2$d ходов</string>
+    <string name="new_best">Новый рекорд</string>
+    <string name="next_puzzle">Следующая</string>
+    <string name="home">Домой</string>
+    <string name="art_classic">Цифры</string>
+    <string name="art_sunset">Закат</string>
+    <string name="art_ocean">Океан</string>
+    <string name="art_aurora">Сияние</string>
+    <string name="art_mosaic">Мозаика</string>
+    <string name="settings">Настройки</string>
+    <string name="sound">Звук</string>
+    <string name="haptics">Вибрация</string>
+    <string name="privacy_ads">Конфиденциальность рекламы</string>
+    <string name="ok">Закрыть</string>
+</resources>

@@ -1,3 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Puzzle 15 Compose</string>
+    <string name="app_name">Slide</string>
+    <string name="tagline">Klassik 15 jumbog‘i — yangi ko‘rinishda</string>
+    <string name="daily">Kunlik jumboq</string>
+    <string name="daily_sub">Bugungi 4×4 jumboq</string>
+    <string name="daily_done">Bugun yechildi ✓</string>
+    <string name="streak_n">%1$d kun ketma-ket</string>
+    <string name="board_size">Taxta o‘lchami</string>
+    <string name="style">Uslub</string>
+    <string name="solved_total">Yechilgan</string>
+    <string name="best_moves">Eng kam yurish</string>
+    <string name="play">O‘ynash</string>
+    <string name="moves_n">%1$d yurish</string>
+    <string name="shuffle">Aralashtirish</string>
+    <string name="peek">Ko‘rish</string>
+    <string name="solved">Yechildi!</string>
+    <string name="result_line">%1$s · %2$d yurish</string>
+    <string name="new_best">Yangi rekord</string>
+    <string name="next_puzzle">Keyingi jumboq</string>
+    <string name="home">Bosh sahifa</string>
+    <string name="art_classic">Raqamlar</string>
+    <string name="art_sunset">Shafaq</string>
+    <string name="art_ocean">Okean</string>
+    <string name="art_aurora">Qutb nuri</string>
+    <string name="art_mosaic">Mozaika</string>
+    <string name="settings">Sozlamalar</string>
+    <string name="sound">Ovoz</string>
+    <string name="haptics">Tebranish</string>
+    <string name="privacy_ads">Reklama maxfiyligi</string>
+    <string name="ok">Yopish</string>
 </resources>
